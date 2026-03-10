@@ -1,0 +1,17 @@
+{
+  "title": {
+    "en": "Climate control !{{is|is not}} active",
+    "nl": "Klimaatregeling !{{is|is niet}} actief"
+  },
+  "hint": {
+    "en": "Check whether the climate control or ventilation is currently running",
+    "nl": "Controleer of de klimaatregeling of ventilatie momenteel actief is"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=vehicle"
+    }
+  ]
+}

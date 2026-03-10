@@ -1,0 +1,37 @@
+{
+  "title": {
+    "en": "Vehicle location changed",
+    "nl": "Voertuiglocatie gewijzigd"
+  },
+  "hint": {
+    "en": "Triggers when the vehicle's GPS position changes significantly",
+    "nl": "Wordt geactiveerd wanneer de GPS-positie van het voertuig significant wijzigt"
+  },
+  "tokens": [
+    {
+      "name": "latitude",
+      "type": "number",
+      "title": {
+        "en": "Latitude",
+        "nl": "Breedtegraad"
+      },
+      "example": 52.3676
+    },
+    {
+      "name": "longitude",
+      "type": "number",
+      "title": {
+        "en": "Longitude",
+        "nl": "Lengtegraad"
+      },
+      "example": 4.9041
+    }
+  ],
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=vehicle"
+    }
+  ]
+}

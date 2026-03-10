@@ -1,0 +1,31 @@
+{
+  "title": {
+    "en": "Vehicle became unavailable",
+    "nl": "Voertuig werd onbeschikbaar"
+  },
+  "hint": {
+    "en": "Triggers when no data has been received within the configured threshold",
+    "nl": "Wordt geactiveerd wanneer er geen gegevens zijn ontvangen binnen de ingestelde drempel"
+  },
+  "tokens": [
+    {
+      "name": "reason",
+      "type": "string",
+      "title": {
+        "en": "Reason",
+        "nl": "Reden"
+      },
+      "example": {
+        "en": "Data stale",
+        "nl": "Gegevens verouderd"
+      }
+    }
+  ],
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=vehicle"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "title": {
+    "en": "Start climate control",
+    "nl": "Klimaatregeling starten"
+  },
+  "hint": {
+    "en": "Start the vehicle's climate control or ventilation (requires ConnectedDrive and remote commands enabled)",
+    "nl": "Start de klimaatregeling of ventilatie van het voertuig (vereist ConnectedDrive en externe opdrachten ingeschakeld)"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=vehicle"
+    }
+  ]
+}

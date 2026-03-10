@@ -1,0 +1,24 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Vehicle available",
+    "nl": "Voertuig beschikbaar"
+  },
+  "desc": {
+    "en": "Whether recent data is available from at least one provider",
+    "nl": "Of er recente gegevens beschikbaar zijn van minimaal één bron"
+  },
+  "insights": true,
+  "insightsTitleTrue": {
+    "en": "Vehicle became available",
+    "nl": "Voertuig werd beschikbaar"
+  },
+  "insightsTitleFalse": {
+    "en": "Vehicle became unavailable",
+    "nl": "Voertuig werd onbeschikbaar"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capability-icons/vehicle_available.svg"
+}

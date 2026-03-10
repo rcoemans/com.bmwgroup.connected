@@ -1,0 +1,17 @@
+{
+  "title": {
+    "en": "Stop climate control",
+    "nl": "Klimaatregeling stoppen"
+  },
+  "hint": {
+    "en": "Stop the vehicle's climate control or ventilation (requires ConnectedDrive and remote commands enabled)",
+    "nl": "Stop de klimaatregeling of ventilatie van het voertuig (vereist ConnectedDrive en externe opdrachten ingeschakeld)"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=vehicle"
+    }
+  ]
+}

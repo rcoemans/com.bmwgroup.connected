@@ -1,0 +1,24 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Trunk open",
+    "nl": "Kofferbak open"
+  },
+  "desc": {
+    "en": "Whether the trunk or tailgate is open",
+    "nl": "Of de kofferbak of achterklep open staat"
+  },
+  "insights": true,
+  "insightsTitleTrue": {
+    "en": "Trunk opened",
+    "nl": "Kofferbak geopend"
+  },
+  "insightsTitleFalse": {
+    "en": "Trunk closed",
+    "nl": "Kofferbak gesloten"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capability-icons/vehicle_trunk_open.svg"
+}

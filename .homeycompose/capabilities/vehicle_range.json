@@ -1,0 +1,23 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Remaining range",
+    "nl": "Resterende actieradius"
+  },
+  "units": {
+    "en": "km",
+    "nl": "km"
+  },
+  "insights": true,
+  "desc": {
+    "en": "Total remaining range",
+    "nl": "Totale resterende actieradius"
+  },
+  "chartType": "spline",
+  "decimals": 0,
+  "min": 0,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capability-icons/vehicle_range.svg"
+}

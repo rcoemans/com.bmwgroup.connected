@@ -1,0 +1,43 @@
+{
+  "title": {
+    "en": "Remote command succeeded",
+    "nl": "Externe opdracht geslaagd"
+  },
+  "hint": {
+    "en": "Triggers when a remote vehicle command completes successfully",
+    "nl": "Wordt geactiveerd wanneer een externe voertuigopdracht succesvol is afgerond"
+  },
+  "tokens": [
+    {
+      "name": "command",
+      "type": "string",
+      "title": {
+        "en": "Command",
+        "nl": "Opdracht"
+      },
+      "example": {
+        "en": "Flash lights",
+        "nl": "Lichten knipperen"
+      }
+    },
+    {
+      "name": "provider",
+      "type": "string",
+      "title": {
+        "en": "Provider",
+        "nl": "Provider"
+      },
+      "example": {
+        "en": "ConnectedDrive",
+        "nl": "ConnectedDrive"
+      }
+    }
+  ],
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=vehicle"
+    }
+  ]
+}

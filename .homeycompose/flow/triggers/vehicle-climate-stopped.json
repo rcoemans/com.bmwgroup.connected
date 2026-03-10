@@ -1,0 +1,31 @@
+{
+  "title": {
+    "en": "Climate control stopped",
+    "nl": "Klimaatregeling gestopt"
+  },
+  "hint": {
+    "en": "Triggers when the vehicle's climate control or ventilation stops",
+    "nl": "Wordt geactiveerd wanneer de klimaatregeling of ventilatie van het voertuig stopt"
+  },
+  "tokens": [
+    {
+      "name": "provider",
+      "type": "string",
+      "title": {
+        "en": "Provider",
+        "nl": "Provider"
+      },
+      "example": {
+        "en": "ConnectedDrive",
+        "nl": "ConnectedDrive"
+      }
+    }
+  ],
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=vehicle"
+    }
+  ]
+}

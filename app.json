@@ -1,3 +1,1646 @@
 {
-  "_comment": "This file is generated. Please edit .homeycompose/app.json instead."
+  "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
+  "id": "com.bmwgroup.connected",
+  "version": "1.0.0",
+  "compatibility": ">=10.0.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "BMW & MINI Connected",
+    "nl": "BMW & MINI Connected"
+  },
+  "description": {
+    "en": "Connect your BMW or MINI to Homey.",
+    "nl": "Verbind je BMW of MINI met Homey."
+  },
+  "brandColor": "#2B2B2B",
+  "category": [
+    "appliances"
+  ],
+  "permissions": [
+    "homey:manager:geolocation"
+  ],
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Robert Coemans",
+    "email": "r.coemans@hotmail.com"
+  },
+  "homepage": "https://github.com/rcoemans/com.bmwgroup.connected",
+  "support": "https://github.com/rcoemans/com.bmwgroup.connected/issues",
+  "source": "https://github.com/rcoemans/com.bmwgroup.connected",
+  "bugs": {
+    "url": "https://github.com/rcoemans/com.bmwgroup.connected/issues"
+  },
+  "flow": {
+    "triggers": [
+      {
+        "title": {
+          "en": "Vehicle became available",
+          "nl": "Voertuig werd beschikbaar"
+        },
+        "hint": {
+          "en": "Triggers when the vehicle starts responding with fresh data again",
+          "nl": "Wordt geactiveerd wanneer het voertuig weer met verse gegevens reageert"
+        },
+        "tokens": [
+          {
+            "name": "provider",
+            "type": "string",
+            "title": {
+              "en": "Provider",
+              "nl": "Provider"
+            },
+            "example": {
+              "en": "CarData",
+              "nl": "CarData"
+            }
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ],
+        "id": "vehicle-became-available"
+      },
+      {
+        "title": {
+          "en": "Vehicle became unavailable",
+          "nl": "Voertuig werd onbeschikbaar"
+        },
+        "hint": {
+          "en": "Triggers when no data has been received within the configured threshold",
+          "nl": "Wordt geactiveerd wanneer er geen gegevens zijn ontvangen binnen de ingestelde drempel"
+        },
+        "tokens": [
+          {
+            "name": "reason",
+            "type": "string",
+            "title": {
+              "en": "Reason",
+              "nl": "Reden"
+            },
+            "example": {
+              "en": "Data stale",
+              "nl": "Gegevens verouderd"
+            }
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ],
+        "id": "vehicle-became-unavailable"
+      },
+      {
+        "title": {
+          "en": "Climate control started",
+          "nl": "Klimaatregeling gestart"
+        },
+        "hint": {
+          "en": "Triggers when the vehicle's climate control or ventilation starts",
+          "nl": "Wordt geactiveerd wanneer de klimaatregeling of ventilatie van het voertuig start"
+        },
+        "tokens": [
+          {
+            "name": "provider",
+            "type": "string",
+            "title": {
+              "en": "Provider",
+              "nl": "Provider"
+            },
+            "example": {
+              "en": "ConnectedDrive",
+              "nl": "ConnectedDrive"
+            }
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ],
+        "id": "vehicle-climate-started"
+      },
+      {
+        "title": {
+          "en": "Climate control stopped",
+          "nl": "Klimaatregeling gestopt"
+        },
+        "hint": {
+          "en": "Triggers when the vehicle's climate control or ventilation stops",
+          "nl": "Wordt geactiveerd wanneer de klimaatregeling of ventilatie van het voertuig stopt"
+        },
+        "tokens": [
+          {
+            "name": "provider",
+            "type": "string",
+            "title": {
+              "en": "Provider",
+              "nl": "Provider"
+            },
+            "example": {
+              "en": "ConnectedDrive",
+              "nl": "ConnectedDrive"
+            }
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ],
+        "id": "vehicle-climate-stopped"
+      },
+      {
+        "title": {
+          "en": "Vehicle data updated",
+          "nl": "Voertuiggegevens bijgewerkt"
+        },
+        "hint": {
+          "en": "Triggers when new vehicle data is received from any provider",
+          "nl": "Wordt geactiveerd wanneer nieuwe voertuiggegevens worden ontvangen van een provider"
+        },
+        "tokens": [
+          {
+            "name": "provider",
+            "type": "string",
+            "title": {
+              "en": "Provider",
+              "nl": "Provider"
+            },
+            "example": {
+              "en": "CarData",
+              "nl": "CarData"
+            }
+          },
+          {
+            "name": "age",
+            "type": "number",
+            "title": {
+              "en": "Data age (min)",
+              "nl": "Gegevensouderdom (min)"
+            },
+            "example": 2
+          },
+          {
+            "name": "vin",
+            "type": "string",
+            "title": {
+              "en": "VIN",
+              "nl": "VIN"
+            },
+            "example": {
+              "en": "WBA12345678901234",
+              "nl": "WBA12345678901234"
+            }
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ],
+        "id": "vehicle-data-updated"
+      },
+      {
+        "title": {
+          "en": "Vehicle location changed",
+          "nl": "Voertuiglocatie gewijzigd"
+        },
+        "hint": {
+          "en": "Triggers when the vehicle's GPS position changes significantly",
+          "nl": "Wordt geactiveerd wanneer de GPS-positie van het voertuig significant wijzigt"
+        },
+        "tokens": [
+          {
+            "name": "latitude",
+            "type": "number",
+            "title": {
+              "en": "Latitude",
+              "nl": "Breedtegraad"
+            },
+            "example": 52.3676
+          },
+          {
+            "name": "longitude",
+            "type": "number",
+            "title": {
+              "en": "Longitude",
+              "nl": "Lengtegraad"
+            },
+            "example": 4.9041
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ],
+        "id": "vehicle-location-changed"
+      },
+      {
+        "title": {
+          "en": "Vehicle switched to fallback provider",
+          "nl": "Voertuig overgeschakeld naar reserveprovider"
+        },
+        "hint": {
+          "en": "Triggers when the app switches from the preferred provider to a fallback",
+          "nl": "Wordt geactiveerd wanneer de app overschakelt van de voorkeursprovider naar een reserve"
+        },
+        "tokens": [
+          {
+            "name": "fromProvider",
+            "type": "string",
+            "title": {
+              "en": "From provider",
+              "nl": "Van provider"
+            },
+            "example": {
+              "en": "CarData",
+              "nl": "CarData"
+            }
+          },
+          {
+            "name": "toProvider",
+            "type": "string",
+            "title": {
+              "en": "To provider",
+              "nl": "Naar provider"
+            },
+            "example": {
+              "en": "ConnectedDrive",
+              "nl": "ConnectedDrive"
+            }
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ],
+        "id": "vehicle-provider-switched"
+      },
+      {
+        "title": {
+          "en": "Remaining range dropped below threshold",
+          "nl": "Resterende actieradius onder drempel gezakt"
+        },
+        "hint": {
+          "en": "Triggers when the remaining range drops below the specified value",
+          "nl": "Wordt geactiveerd wanneer de resterende actieradius onder de opgegeven waarde zakt"
+        },
+        "tokens": [
+          {
+            "name": "rangeKm",
+            "type": "number",
+            "title": {
+              "en": "Range (km)",
+              "nl": "Actieradius (km)"
+            },
+            "example": 42
+          },
+          {
+            "name": "threshold",
+            "type": "number",
+            "title": {
+              "en": "Threshold (km)",
+              "nl": "Drempel (km)"
+            },
+            "example": 50
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ],
+        "id": "vehicle-range-below-threshold"
+      },
+      {
+        "title": {
+          "en": "Remote command failed",
+          "nl": "Externe opdracht mislukt"
+        },
+        "hint": {
+          "en": "Triggers when a remote vehicle command fails",
+          "nl": "Wordt geactiveerd wanneer een externe voertuigopdracht mislukt"
+        },
+        "tokens": [
+          {
+            "name": "command",
+            "type": "string",
+            "title": {
+              "en": "Command",
+              "nl": "Opdracht"
+            },
+            "example": {
+              "en": "Flash lights",
+              "nl": "Lichten knipperen"
+            }
+          },
+          {
+            "name": "provider",
+            "type": "string",
+            "title": {
+              "en": "Provider",
+              "nl": "Provider"
+            },
+            "example": {
+              "en": "ConnectedDrive",
+              "nl": "ConnectedDrive"
+            }
+          },
+          {
+            "name": "reason",
+            "type": "string",
+            "title": {
+              "en": "Reason",
+              "nl": "Reden"
+            },
+            "example": {
+              "en": "Authentication failed",
+              "nl": "Authenticatie mislukt"
+            }
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ],
+        "id": "vehicle-remote-command-failed"
+      },
+      {
+        "title": {
+          "en": "Remote command succeeded",
+          "nl": "Externe opdracht geslaagd"
+        },
+        "hint": {
+          "en": "Triggers when a remote vehicle command completes successfully",
+          "nl": "Wordt geactiveerd wanneer een externe voertuigopdracht succesvol is afgerond"
+        },
+        "tokens": [
+          {
+            "name": "command",
+            "type": "string",
+            "title": {
+              "en": "Command",
+              "nl": "Opdracht"
+            },
+            "example": {
+              "en": "Flash lights",
+              "nl": "Lichten knipperen"
+            }
+          },
+          {
+            "name": "provider",
+            "type": "string",
+            "title": {
+              "en": "Provider",
+              "nl": "Provider"
+            },
+            "example": {
+              "en": "ConnectedDrive",
+              "nl": "ConnectedDrive"
+            }
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ],
+        "id": "vehicle-remote-command-succeeded"
+      }
+    ],
+    "conditions": [
+      {
+        "title": {
+          "en": "A door !{{is|is not}} open",
+          "nl": "Een deur !{{is|is niet}} open"
+        },
+        "hint": {
+          "en": "Check whether any door or access point on the vehicle is open",
+          "nl": "Controleer of er een deur of toegangspunt van het voertuig open staat"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ],
+        "id": "any-door-is-open"
+      },
+      {
+        "title": {
+          "en": "Battery level comparison",
+          "nl": "Batterijniveau vergelijking"
+        },
+        "titleFormatted": {
+          "en": "Battery level !{{is|is not}} [[operator]] [[value]] %",
+          "nl": "Batterijniveau !{{is|is niet}} [[operator]] [[value]] %"
+        },
+        "hint": {
+          "en": "Check whether the EV battery level matches the specified condition",
+          "nl": "Controleer of het EV-batterijniveau aan de opgegeven voorwaarde voldoet"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          },
+          {
+            "type": "dropdown",
+            "name": "operator",
+            "title": {
+              "en": "Operator",
+              "nl": "Operator"
+            },
+            "values": [
+              {
+                "id": "gt",
+                "label": {
+                  "en": "greater than",
+                  "nl": "groter dan"
+                }
+              },
+              {
+                "id": "lt",
+                "label": {
+                  "en": "less than",
+                  "nl": "kleiner dan"
+                }
+              },
+              {
+                "id": "gte",
+                "label": {
+                  "en": "greater than or equal to",
+                  "nl": "groter dan of gelijk aan"
+                }
+              },
+              {
+                "id": "lte",
+                "label": {
+                  "en": "less than or equal to",
+                  "nl": "kleiner dan of gelijk aan"
+                }
+              }
+            ]
+          },
+          {
+            "type": "number",
+            "name": "value",
+            "title": {
+              "en": "Value (%)",
+              "nl": "Waarde (%)"
+            },
+            "min": 0,
+            "max": 100,
+            "step": 1
+          }
+        ],
+        "id": "battery-level-comparison"
+      },
+      {
+        "title": {
+          "en": "Climate control !{{is|is not}} active",
+          "nl": "Klimaatregeling !{{is|is niet}} actief"
+        },
+        "hint": {
+          "en": "Check whether the climate control or ventilation is currently running",
+          "nl": "Controleer of de klimaatregeling of ventilatie momenteel actief is"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ],
+        "id": "climate-is-active"
+      },
+      {
+        "title": {
+          "en": "Fuel level comparison",
+          "nl": "Brandstofniveau vergelijking"
+        },
+        "titleFormatted": {
+          "en": "Fuel level !{{is|is not}} [[operator]] [[value]] %",
+          "nl": "Brandstofniveau !{{is|is niet}} [[operator]] [[value]] %"
+        },
+        "hint": {
+          "en": "Check whether the fuel level matches the specified condition",
+          "nl": "Controleer of het brandstofniveau aan de opgegeven voorwaarde voldoet"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          },
+          {
+            "type": "dropdown",
+            "name": "operator",
+            "title": {
+              "en": "Operator",
+              "nl": "Operator"
+            },
+            "values": [
+              {
+                "id": "gt",
+                "label": {
+                  "en": "greater than",
+                  "nl": "groter dan"
+                }
+              },
+              {
+                "id": "lt",
+                "label": {
+                  "en": "less than",
+                  "nl": "kleiner dan"
+                }
+              },
+              {
+                "id": "gte",
+                "label": {
+                  "en": "greater than or equal to",
+                  "nl": "groter dan of gelijk aan"
+                }
+              },
+              {
+                "id": "lte",
+                "label": {
+                  "en": "less than or equal to",
+                  "nl": "kleiner dan of gelijk aan"
+                }
+              }
+            ]
+          },
+          {
+            "type": "number",
+            "name": "value",
+            "title": {
+              "en": "Value (%)",
+              "nl": "Waarde (%)"
+            },
+            "min": 0,
+            "max": 100,
+            "step": 1
+          }
+        ],
+        "id": "fuel-level-comparison"
+      },
+      {
+        "title": {
+          "en": "Remaining range comparison",
+          "nl": "Resterende actieradius vergelijking"
+        },
+        "titleFormatted": {
+          "en": "Remaining range !{{is|is not}} [[operator]] [[value]] km",
+          "nl": "Resterende actieradius !{{is|is niet}} [[operator]] [[value]] km"
+        },
+        "hint": {
+          "en": "Check whether the remaining range matches the specified condition",
+          "nl": "Controleer of de resterende actieradius aan de opgegeven voorwaarde voldoet"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          },
+          {
+            "type": "dropdown",
+            "name": "operator",
+            "title": {
+              "en": "Operator",
+              "nl": "Operator"
+            },
+            "values": [
+              {
+                "id": "gt",
+                "label": {
+                  "en": "greater than",
+                  "nl": "groter dan"
+                }
+              },
+              {
+                "id": "lt",
+                "label": {
+                  "en": "less than",
+                  "nl": "kleiner dan"
+                }
+              },
+              {
+                "id": "gte",
+                "label": {
+                  "en": "greater than or equal to",
+                  "nl": "groter dan of gelijk aan"
+                }
+              },
+              {
+                "id": "lte",
+                "label": {
+                  "en": "less than or equal to",
+                  "nl": "kleiner dan of gelijk aan"
+                }
+              }
+            ]
+          },
+          {
+            "type": "number",
+            "name": "value",
+            "title": {
+              "en": "Value (km)",
+              "nl": "Waarde (km)"
+            },
+            "min": 0,
+            "max": 2000,
+            "step": 1
+          }
+        ],
+        "id": "range-comparison"
+      },
+      {
+        "title": {
+          "en": "Trunk !{{is|is not}} open",
+          "nl": "Kofferbak !{{is|is niet}} open"
+        },
+        "hint": {
+          "en": "Check whether the trunk or tailgate is open",
+          "nl": "Controleer of de kofferbak of achterklep open staat"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ],
+        "id": "trunk-is-open"
+      },
+      {
+        "title": {
+          "en": "Vehicle data !{{is|is not}} fresh",
+          "nl": "Voertuiggegevens !{{zijn|zijn niet}} actueel"
+        },
+        "titleFormatted": {
+          "en": "Vehicle data !{{is|is not}} fresher than [[maxAgeMin]] minutes",
+          "nl": "Voertuiggegevens !{{zijn|zijn niet}} verser dan [[maxAgeMin]] minuten"
+        },
+        "hint": {
+          "en": "Check whether the vehicle data is within the specified age",
+          "nl": "Controleer of de voertuiggegevens binnen de opgegeven ouderdom vallen"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          },
+          {
+            "type": "number",
+            "name": "maxAgeMin",
+            "title": {
+              "en": "Maximum age (min)",
+              "nl": "Maximale ouderdom (min)"
+            },
+            "min": 1,
+            "max": 1440,
+            "step": 1
+          }
+        ],
+        "id": "vehicle-data-is-fresh"
+      },
+      {
+        "title": {
+          "en": "Vehicle !{{is|is not}} available",
+          "nl": "Voertuig !{{is|is niet}} beschikbaar"
+        },
+        "hint": {
+          "en": "Check whether fresh data is available from at least one provider",
+          "nl": "Controleer of er verse gegevens beschikbaar zijn van minimaal één provider"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ],
+        "id": "vehicle-is-available"
+      },
+      {
+        "title": {
+          "en": "Vehicle !{{is|is not}} locked",
+          "nl": "Voertuig !{{is|is niet}} vergrendeld"
+        },
+        "hint": {
+          "en": "Check whether the vehicle is currently locked",
+          "nl": "Controleer of het voertuig momenteel vergrendeld is"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ],
+        "id": "vehicle-is-locked"
+      },
+      {
+        "title": {
+          "en": "Vehicle !{{is|is not}} using fallback provider",
+          "nl": "Voertuig !{{gebruikt|gebruikt geen}} reserveprovider"
+        },
+        "hint": {
+          "en": "Check whether the vehicle is currently using the fallback data provider",
+          "nl": "Controleer of het voertuig momenteel de reserve gegevensprovider gebruikt"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ],
+        "id": "vehicle-is-using-fallback"
+      },
+      {
+        "title": {
+          "en": "A window !{{is|is not}} open",
+          "nl": "Een raam !{{is|is niet}} open"
+        },
+        "hint": {
+          "en": "Check whether any window on the vehicle is open",
+          "nl": "Controleer of er een raam van het voertuig open staat"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ],
+        "id": "windows-are-open"
+      }
+    ],
+    "actions": [
+      {
+        "title": {
+          "en": "Flash lights",
+          "nl": "Lichten laten knipperen"
+        },
+        "hint": {
+          "en": "Flash the vehicle's lights (requires ConnectedDrive and remote commands enabled)",
+          "nl": "Laat de lichten van het voertuig knipperen (vereist ConnectedDrive en externe opdrachten ingeschakeld)"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ],
+        "id": "flash-lights"
+      },
+      {
+        "title": {
+          "en": "Honk horn",
+          "nl": "Claxonneren"
+        },
+        "hint": {
+          "en": "Honk the vehicle's horn (requires ConnectedDrive, remote commands enabled, and horn enabled in advanced settings)",
+          "nl": "Claxonneer het voertuig (vereist ConnectedDrive, externe opdrachten ingeschakeld, en claxon ingeschakeld in geavanceerde instellingen)"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ],
+        "id": "honk-horn"
+      },
+      {
+        "title": {
+          "en": "Lock vehicle",
+          "nl": "Voertuig vergrendelen"
+        },
+        "hint": {
+          "en": "Send a remote lock command to the vehicle (requires ConnectedDrive and remote commands enabled)",
+          "nl": "Stuur een extern vergrendelcommando naar het voertuig (vereist ConnectedDrive en externe opdrachten ingeschakeld)"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ],
+        "id": "lock-vehicle"
+      },
+      {
+        "title": {
+          "en": "Refresh vehicle data",
+          "nl": "Voertuiggegevens vernieuwen"
+        },
+        "hint": {
+          "en": "Force a refresh of the vehicle data from the configured provider",
+          "nl": "Forceer een vernieuwing van de voertuiggegevens van de ingestelde provider"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ],
+        "id": "refresh-vehicle-data"
+      },
+      {
+        "title": {
+          "en": "Reset trip distance",
+          "nl": "Tripafstand resetten"
+        },
+        "hint": {
+          "en": "Reset the trip distance baseline to the current odometer reading",
+          "nl": "Reset de tripafstand basislijn naar de huidige kilometerstand"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ],
+        "id": "reset-trip-distance"
+      },
+      {
+        "title": {
+          "en": "Send destination to vehicle",
+          "nl": "Bestemming naar voertuig sturen"
+        },
+        "titleFormatted": {
+          "en": "Send destination [[label]] ([[latitude]], [[longitude]]) to vehicle",
+          "nl": "Stuur bestemming [[label]] ([[latitude]], [[longitude]]) naar voertuig"
+        },
+        "hint": {
+          "en": "Send a destination to the vehicle's navigation system (requires ConnectedDrive and remote commands enabled)",
+          "nl": "Stuur een bestemming naar het navigatiesysteem van het voertuig (vereist ConnectedDrive en externe opdrachten ingeschakeld)"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          },
+          {
+            "type": "text",
+            "name": "label",
+            "title": {
+              "en": "Destination name",
+              "nl": "Bestemmingsnaam"
+            },
+            "placeholder": {
+              "en": "e.g. Office",
+              "nl": "bijv. Kantoor"
+            }
+          },
+          {
+            "type": "number",
+            "name": "latitude",
+            "title": {
+              "en": "Latitude",
+              "nl": "Breedtegraad"
+            },
+            "min": -90,
+            "max": 90,
+            "step": 0.000001
+          },
+          {
+            "type": "number",
+            "name": "longitude",
+            "title": {
+              "en": "Longitude",
+              "nl": "Lengtegraad"
+            },
+            "min": -180,
+            "max": 180,
+            "step": 0.000001
+          }
+        ],
+        "id": "send-destination"
+      },
+      {
+        "title": {
+          "en": "Start climate control",
+          "nl": "Klimaatregeling starten"
+        },
+        "hint": {
+          "en": "Start the vehicle's climate control or ventilation (requires ConnectedDrive and remote commands enabled)",
+          "nl": "Start de klimaatregeling of ventilatie van het voertuig (vereist ConnectedDrive en externe opdrachten ingeschakeld)"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ],
+        "id": "start-climate"
+      },
+      {
+        "title": {
+          "en": "Stop climate control",
+          "nl": "Klimaatregeling stoppen"
+        },
+        "hint": {
+          "en": "Stop the vehicle's climate control or ventilation (requires ConnectedDrive and remote commands enabled)",
+          "nl": "Stop de klimaatregeling of ventilatie van het voertuig (vereist ConnectedDrive en externe opdrachten ingeschakeld)"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ],
+        "id": "stop-climate"
+      },
+      {
+        "title": {
+          "en": "Switch provider mode",
+          "nl": "Providermodus wisselen"
+        },
+        "titleFormatted": {
+          "en": "Switch provider mode to [[mode]]",
+          "nl": "Wissel providermodus naar [[mode]]"
+        },
+        "hint": {
+          "en": "Change how the app retrieves vehicle data",
+          "nl": "Wijzig hoe de app voertuiggegevens ophaalt"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          },
+          {
+            "type": "dropdown",
+            "name": "mode",
+            "title": {
+              "en": "Mode",
+              "nl": "Modus"
+            },
+            "values": [
+              {
+                "id": "cardata",
+                "label": {
+                  "en": "CarData",
+                  "nl": "CarData"
+                }
+              },
+              {
+                "id": "connecteddrive",
+                "label": {
+                  "en": "ConnectedDrive",
+                  "nl": "ConnectedDrive"
+                }
+              },
+              {
+                "id": "hybrid",
+                "label": {
+                  "en": "Hybrid",
+                  "nl": "Hybride"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "switch-provider-mode"
+      }
+    ]
+  },
+  "drivers": [
+    {
+      "name": {
+        "en": "BMW Group Vehicle",
+        "nl": "BMW Group Voertuig"
+      },
+      "class": "other",
+      "capabilities": [
+        "locked",
+        "alarm_contact",
+        "measure_fuel",
+        "measure_battery",
+        "measure_temperature",
+        "vehicle_range",
+        "vehicle_fuel_range",
+        "vehicle_electric_range",
+        "vehicle_odometer",
+        "vehicle_climate_active",
+        "vehicle_window_open",
+        "vehicle_trunk_open",
+        "vehicle_hood_open",
+        "vehicle_available",
+        "vehicle_data_age",
+        "vehicle_last_update",
+        "vehicle_provider",
+        "vehicle_brand"
+      ],
+      "capabilitiesOptions": {
+        "locked": {
+          "title": {
+            "en": "Locked",
+            "nl": "Vergrendeld"
+          }
+        },
+        "alarm_contact": {
+          "title": {
+            "en": "Door/access point open",
+            "nl": "Deur/toegangspunt open"
+          }
+        },
+        "measure_battery": {
+          "title": {
+            "en": "Battery level",
+            "nl": "Batterijniveau"
+          }
+        },
+        "measure_temperature": {
+          "title": {
+            "en": "Temperature",
+            "nl": "Temperatuur"
+          }
+        }
+      },
+      "energy": {
+        "batteries": [
+          "INTERNAL"
+        ]
+      },
+      "images": {
+        "small": "/drivers/vehicle/assets/images/small.png",
+        "large": "/drivers/vehicle/assets/images/large.png",
+        "xlarge": "/drivers/vehicle/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "login",
+          "template": "login_credentials",
+          "options": {
+            "logo": "../../../assets/icon.svg",
+            "title": {
+              "en": "Login to BMW/MINI",
+              "nl": "Inloggen bij BMW/MINI"
+            },
+            "usernameLabel": {
+              "en": "Email",
+              "nl": "E-mail"
+            },
+            "usernamePlaceholder": {
+              "en": "your@email.com",
+              "nl": "jouw@email.com"
+            },
+            "passwordLabel": {
+              "en": "Password",
+              "nl": "Wachtwoord"
+            },
+            "passwordPlaceholder": {
+              "en": "Password",
+              "nl": "Wachtwoord"
+            }
+          }
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "Provider",
+            "nl": "Provider"
+          },
+          "children": [
+            {
+              "id": "provider_mode",
+              "type": "dropdown",
+              "label": {
+                "en": "Provider mode",
+                "nl": "Providermodus"
+              },
+              "value": "hybrid",
+              "values": [
+                {
+                  "id": "cardata",
+                  "label": {
+                    "en": "CarData only",
+                    "nl": "Alleen CarData"
+                  }
+                },
+                {
+                  "id": "connecteddrive",
+                  "label": {
+                    "en": "ConnectedDrive only",
+                    "nl": "Alleen ConnectedDrive"
+                  }
+                },
+                {
+                  "id": "hybrid",
+                  "label": {
+                    "en": "Hybrid (recommended)",
+                    "nl": "Hybride (aanbevolen)"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "preferred_read_provider",
+              "type": "dropdown",
+              "label": {
+                "en": "Preferred read provider",
+                "nl": "Voorkeur leesbron"
+              },
+              "value": "cardata",
+              "values": [
+                {
+                  "id": "cardata",
+                  "label": {
+                    "en": "CarData",
+                    "nl": "CarData"
+                  }
+                },
+                {
+                  "id": "connecteddrive",
+                  "label": {
+                    "en": "ConnectedDrive",
+                    "nl": "ConnectedDrive"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Polling",
+            "nl": "Polling"
+          },
+          "children": [
+            {
+              "id": "polling_preset",
+              "type": "dropdown",
+              "label": {
+                "en": "Polling frequency",
+                "nl": "Pollfrequentie"
+              },
+              "value": "balanced",
+              "values": [
+                {
+                  "id": "low",
+                  "label": {
+                    "en": "Low traffic (15 min)",
+                    "nl": "Laag verkeer (15 min)"
+                  }
+                },
+                {
+                  "id": "balanced",
+                  "label": {
+                    "en": "Balanced (10 min)",
+                    "nl": "Gebalanceerd (10 min)"
+                  }
+                },
+                {
+                  "id": "responsive",
+                  "label": {
+                    "en": "Responsive (5 min)",
+                    "nl": "Responsief (5 min)"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Thresholds",
+            "nl": "Drempelwaarden"
+          },
+          "children": [
+            {
+              "id": "low_fuel_threshold",
+              "type": "number",
+              "label": {
+                "en": "Low fuel threshold (%)",
+                "nl": "Laag brandstof drempel (%)"
+              },
+              "value": 15,
+              "min": 1,
+              "max": 50
+            },
+            {
+              "id": "low_range_threshold",
+              "type": "number",
+              "label": {
+                "en": "Low range threshold (km)",
+                "nl": "Lage actieradius drempel (km)"
+              },
+              "value": 50,
+              "min": 10,
+              "max": 200
+            },
+            {
+              "id": "data_stale_threshold",
+              "type": "number",
+              "label": {
+                "en": "Data stale threshold (min)",
+                "nl": "Verouderde gegevens drempel (min)"
+              },
+              "value": 60,
+              "min": 15,
+              "max": 1440
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Advanced",
+            "nl": "Geavanceerd"
+          },
+          "children": [
+            {
+              "id": "enable_remote_commands",
+              "type": "checkbox",
+              "label": {
+                "en": "Enable remote commands",
+                "nl": "Externe opdrachten inschakelen"
+              },
+              "value": false
+            },
+            {
+              "id": "enable_debug_logging",
+              "type": "checkbox",
+              "label": {
+                "en": "Enable debug logging",
+                "nl": "Debuglogboek inschakelen"
+              },
+              "value": false
+            }
+          ]
+        }
+      ],
+      "id": "vehicle"
+    }
+  ],
+  "capabilities": {
+    "measure_fuel": {
+      "type": "number",
+      "title": {
+        "en": "Fuel level",
+        "nl": "Brandstofniveau"
+      },
+      "units": {
+        "en": "%",
+        "nl": "%"
+      },
+      "insights": true,
+      "desc": {
+        "en": "Fuel level in percent",
+        "nl": "Brandstofniveau in procent"
+      },
+      "chartType": "spline",
+      "decimals": 0,
+      "min": 0,
+      "max": 100,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capability-icons/measure_fuel.svg"
+    },
+    "vehicle_available": {
+      "type": "boolean",
+      "title": {
+        "en": "Vehicle available",
+        "nl": "Voertuig beschikbaar"
+      },
+      "desc": {
+        "en": "Whether recent data is available from at least one provider",
+        "nl": "Of er recente gegevens beschikbaar zijn van minimaal één bron"
+      },
+      "insights": true,
+      "insightsTitleTrue": {
+        "en": "Vehicle became available",
+        "nl": "Voertuig werd beschikbaar"
+      },
+      "insightsTitleFalse": {
+        "en": "Vehicle became unavailable",
+        "nl": "Voertuig werd onbeschikbaar"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capability-icons/vehicle_available.svg"
+    },
+    "vehicle_brand": {
+      "type": "string",
+      "title": {
+        "en": "Brand",
+        "nl": "Merk"
+      },
+      "desc": {
+        "en": "Vehicle brand (BMW or MINI)",
+        "nl": "Voertuigmerk (BMW of MINI)"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capability-icons/vehicle_brand.svg"
+    },
+    "vehicle_climate_active": {
+      "type": "boolean",
+      "title": {
+        "en": "Climate active",
+        "nl": "Klimaatregeling actief"
+      },
+      "desc": {
+        "en": "Whether the climate control or ventilation is running",
+        "nl": "Of de klimaatregeling of ventilatie actief is"
+      },
+      "insights": true,
+      "insightsTitleTrue": {
+        "en": "Climate activated",
+        "nl": "Klimaatregeling geactiveerd"
+      },
+      "insightsTitleFalse": {
+        "en": "Climate deactivated",
+        "nl": "Klimaatregeling gedeactiveerd"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capability-icons/vehicle_climate_active.svg"
+    },
+    "vehicle_data_age": {
+      "type": "number",
+      "title": {
+        "en": "Data age",
+        "nl": "Gegevensouderdom"
+      },
+      "units": {
+        "en": "min",
+        "nl": "min"
+      },
+      "insights": true,
+      "desc": {
+        "en": "Minutes since the last successful data update",
+        "nl": "Minuten sinds de laatste succesvolle gegevensupdate"
+      },
+      "chartType": "stepLine",
+      "decimals": 0,
+      "min": 0,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capability-icons/vehicle_data_age.svg"
+    },
+    "vehicle_electric_range": {
+      "type": "number",
+      "title": {
+        "en": "Electric range",
+        "nl": "Elektrische actieradius"
+      },
+      "units": {
+        "en": "km",
+        "nl": "km"
+      },
+      "insights": true,
+      "desc": {
+        "en": "Remaining range on electric power",
+        "nl": "Resterende actieradius op elektrische energie"
+      },
+      "chartType": "spline",
+      "decimals": 0,
+      "min": 0,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capability-icons/vehicle_electric_range.svg"
+    },
+    "vehicle_fuel_range": {
+      "type": "number",
+      "title": {
+        "en": "Fuel range",
+        "nl": "Brandstof actieradius"
+      },
+      "units": {
+        "en": "km",
+        "nl": "km"
+      },
+      "insights": true,
+      "desc": {
+        "en": "Remaining range on fuel",
+        "nl": "Resterende actieradius op brandstof"
+      },
+      "chartType": "spline",
+      "decimals": 0,
+      "min": 0,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capability-icons/vehicle_fuel_range.svg"
+    },
+    "vehicle_hood_open": {
+      "type": "boolean",
+      "title": {
+        "en": "Hood open",
+        "nl": "Motorkap open"
+      },
+      "desc": {
+        "en": "Whether the hood or bonnet is open",
+        "nl": "Of de motorkap open staat"
+      },
+      "insights": true,
+      "insightsTitleTrue": {
+        "en": "Hood opened",
+        "nl": "Motorkap geopend"
+      },
+      "insightsTitleFalse": {
+        "en": "Hood closed",
+        "nl": "Motorkap gesloten"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capability-icons/vehicle_hood_open.svg"
+    },
+    "vehicle_last_update": {
+      "type": "string",
+      "title": {
+        "en": "Last update",
+        "nl": "Laatste update"
+      },
+      "desc": {
+        "en": "Timestamp of the last vehicle data update",
+        "nl": "Tijdstip van de laatste voertuiggegevens update"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capability-icons/vehicle_last_update.svg"
+    },
+    "vehicle_odometer": {
+      "type": "number",
+      "title": {
+        "en": "Odometer",
+        "nl": "Kilometerstand"
+      },
+      "units": {
+        "en": "km",
+        "nl": "km"
+      },
+      "insights": true,
+      "desc": {
+        "en": "Total distance driven",
+        "nl": "Totale afstand gereden"
+      },
+      "chartType": "spline",
+      "decimals": 0,
+      "min": 0,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capability-icons/vehicle_odometer.svg"
+    },
+    "vehicle_provider": {
+      "type": "string",
+      "title": {
+        "en": "Data provider",
+        "nl": "Gegevensbron"
+      },
+      "desc": {
+        "en": "Currently active data provider",
+        "nl": "Momenteel actieve gegevensbron"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capability-icons/vehicle_provider.svg"
+    },
+    "vehicle_range": {
+      "type": "number",
+      "title": {
+        "en": "Remaining range",
+        "nl": "Resterende actieradius"
+      },
+      "units": {
+        "en": "km",
+        "nl": "km"
+      },
+      "insights": true,
+      "desc": {
+        "en": "Total remaining range",
+        "nl": "Totale resterende actieradius"
+      },
+      "chartType": "spline",
+      "decimals": 0,
+      "min": 0,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capability-icons/vehicle_range.svg"
+    },
+    "vehicle_trunk_open": {
+      "type": "boolean",
+      "title": {
+        "en": "Trunk open",
+        "nl": "Kofferbak open"
+      },
+      "desc": {
+        "en": "Whether the trunk or tailgate is open",
+        "nl": "Of de kofferbak of achterklep open staat"
+      },
+      "insights": true,
+      "insightsTitleTrue": {
+        "en": "Trunk opened",
+        "nl": "Kofferbak geopend"
+      },
+      "insightsTitleFalse": {
+        "en": "Trunk closed",
+        "nl": "Kofferbak gesloten"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capability-icons/vehicle_trunk_open.svg"
+    },
+    "vehicle_window_open": {
+      "type": "boolean",
+      "title": {
+        "en": "Window open",
+        "nl": "Raam open"
+      },
+      "desc": {
+        "en": "Whether any window is open",
+        "nl": "Of er een raam open staat"
+      },
+      "insights": true,
+      "insightsTitleTrue": {
+        "en": "Window opened",
+        "nl": "Raam geopend"
+      },
+      "insightsTitleFalse": {
+        "en": "Window closed",
+        "nl": "Raam gesloten"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capability-icons/vehicle_window_open.svg"
+    }
+  }
 }

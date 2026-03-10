@@ -1,0 +1,23 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Electric range",
+    "nl": "Elektrische actieradius"
+  },
+  "units": {
+    "en": "km",
+    "nl": "km"
+  },
+  "insights": true,
+  "desc": {
+    "en": "Remaining range on electric power",
+    "nl": "Resterende actieradius op elektrische energie"
+  },
+  "chartType": "spline",
+  "decimals": 0,
+  "min": 0,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capability-icons/vehicle_electric_range.svg"
+}

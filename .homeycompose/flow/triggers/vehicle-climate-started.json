@@ -1,0 +1,31 @@
+{
+  "title": {
+    "en": "Climate control started",
+    "nl": "Klimaatregeling gestart"
+  },
+  "hint": {
+    "en": "Triggers when the vehicle's climate control or ventilation starts",
+    "nl": "Wordt geactiveerd wanneer de klimaatregeling of ventilatie van het voertuig start"
+  },
+  "tokens": [
+    {
+      "name": "provider",
+      "type": "string",
+      "title": {
+        "en": "Provider",
+        "nl": "Provider"
+      },
+      "example": {
+        "en": "ConnectedDrive",
+        "nl": "ConnectedDrive"
+      }
+    }
+  ],
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=vehicle"
+    }
+  ]
+}

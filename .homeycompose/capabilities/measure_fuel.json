@@ -1,0 +1,24 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Fuel level",
+    "nl": "Brandstofniveau"
+  },
+  "units": {
+    "en": "%",
+    "nl": "%"
+  },
+  "insights": true,
+  "desc": {
+    "en": "Fuel level in percent",
+    "nl": "Brandstofniveau in procent"
+  },
+  "chartType": "spline",
+  "decimals": 0,
+  "min": 0,
+  "max": 100,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capability-icons/measure_fuel.svg"
+}

@@ -1,0 +1,55 @@
+{
+  "title": {
+    "en": "Remote command failed",
+    "nl": "Externe opdracht mislukt"
+  },
+  "hint": {
+    "en": "Triggers when a remote vehicle command fails",
+    "nl": "Wordt geactiveerd wanneer een externe voertuigopdracht mislukt"
+  },
+  "tokens": [
+    {
+      "name": "command",
+      "type": "string",
+      "title": {
+        "en": "Command",
+        "nl": "Opdracht"
+      },
+      "example": {
+        "en": "Flash lights",
+        "nl": "Lichten knipperen"
+      }
+    },
+    {
+      "name": "provider",
+      "type": "string",
+      "title": {
+        "en": "Provider",
+        "nl": "Provider"
+      },
+      "example": {
+        "en": "ConnectedDrive",
+        "nl": "ConnectedDrive"
+      }
+    },
+    {
+      "name": "reason",
+      "type": "string",
+      "title": {
+        "en": "Reason",
+        "nl": "Reden"
+      },
+      "example": {
+        "en": "Authentication failed",
+        "nl": "Authenticatie mislukt"
+      }
+    }
+  ],
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=vehicle"
+    }
+  ]
+}

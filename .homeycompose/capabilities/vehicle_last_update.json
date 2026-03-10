@@ -1,0 +1,15 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Last update",
+    "nl": "Laatste update"
+  },
+  "desc": {
+    "en": "Timestamp of the last vehicle data update",
+    "nl": "Tijdstip van de laatste voertuiggegevens update"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capability-icons/vehicle_last_update.svg"
+}

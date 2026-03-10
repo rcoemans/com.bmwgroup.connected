@@ -1,0 +1,232 @@
+{
+  "name": {
+    "en": "BMW Group Vehicle",
+    "nl": "BMW Group Voertuig"
+  },
+  "class": "other",
+  "capabilities": [
+    "locked",
+    "alarm_contact",
+    "measure_fuel",
+    "measure_battery",
+    "measure_temperature",
+    "vehicle_range",
+    "vehicle_fuel_range",
+    "vehicle_electric_range",
+    "vehicle_odometer",
+    "vehicle_climate_active",
+    "vehicle_window_open",
+    "vehicle_trunk_open",
+    "vehicle_hood_open",
+    "vehicle_available",
+    "vehicle_data_age",
+    "vehicle_last_update",
+    "vehicle_provider",
+    "vehicle_brand"
+  ],
+  "capabilitiesOptions": {
+    "locked": {
+      "title": {
+        "en": "Locked",
+        "nl": "Vergrendeld"
+      }
+    },
+    "alarm_contact": {
+      "title": {
+        "en": "Door/access point open",
+        "nl": "Deur/toegangspunt open"
+      }
+    },
+    "measure_battery": {
+      "title": {
+        "en": "Battery level",
+        "nl": "Batterijniveau"
+      }
+    },
+    "measure_temperature": {
+      "title": {
+        "en": "Temperature",
+        "nl": "Temperatuur"
+      }
+    }
+  },
+  "energy": {
+    "batteries": ["INTERNAL"]
+  },
+  "images": {
+    "small": "/drivers/vehicle/assets/images/small.png",
+    "large": "/drivers/vehicle/assets/images/large.png",
+    "xlarge": "/drivers/vehicle/assets/images/xlarge.png"
+  },
+  "pair": [
+    {
+      "id": "login",
+      "template": "login_credentials",
+      "options": {
+        "logo": "../../../assets/icon.svg",
+        "title": {
+          "en": "Login to BMW/MINI",
+          "nl": "Inloggen bij BMW/MINI"
+        },
+        "usernameLabel": {
+          "en": "Email",
+          "nl": "E-mail"
+        },
+        "usernamePlaceholder": {
+          "en": "your@email.com",
+          "nl": "jouw@email.com"
+        },
+        "passwordLabel": {
+          "en": "Password",
+          "nl": "Wachtwoord"
+        },
+        "passwordPlaceholder": {
+          "en": "Password",
+          "nl": "Wachtwoord"
+        }
+      }
+    },
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ],
+  "settings": [
+    {
+      "type": "group",
+      "label": {
+        "en": "Provider",
+        "nl": "Provider"
+      },
+      "children": [
+        {
+          "id": "provider_mode",
+          "type": "dropdown",
+          "label": {
+            "en": "Provider mode",
+            "nl": "Providermodus"
+          },
+          "value": "hybrid",
+          "values": [
+            { "id": "cardata", "label": { "en": "CarData only", "nl": "Alleen CarData" } },
+            { "id": "connecteddrive", "label": { "en": "ConnectedDrive only", "nl": "Alleen ConnectedDrive" } },
+            { "id": "hybrid", "label": { "en": "Hybrid (recommended)", "nl": "Hybride (aanbevolen)" } }
+          ]
+        },
+        {
+          "id": "preferred_read_provider",
+          "type": "dropdown",
+          "label": {
+            "en": "Preferred read provider",
+            "nl": "Voorkeur leesbron"
+          },
+          "value": "cardata",
+          "values": [
+            { "id": "cardata", "label": { "en": "CarData", "nl": "CarData" } },
+            { "id": "connecteddrive", "label": { "en": "ConnectedDrive", "nl": "ConnectedDrive" } }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "label": {
+        "en": "Polling",
+        "nl": "Polling"
+      },
+      "children": [
+        {
+          "id": "polling_preset",
+          "type": "dropdown",
+          "label": {
+            "en": "Polling frequency",
+            "nl": "Pollfrequentie"
+          },
+          "value": "balanced",
+          "values": [
+            { "id": "low", "label": { "en": "Low traffic (15 min)", "nl": "Laag verkeer (15 min)" } },
+            { "id": "balanced", "label": { "en": "Balanced (10 min)", "nl": "Gebalanceerd (10 min)" } },
+            { "id": "responsive", "label": { "en": "Responsive (5 min)", "nl": "Responsief (5 min)" } }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "label": {
+        "en": "Thresholds",
+        "nl": "Drempelwaarden"
+      },
+      "children": [
+        {
+          "id": "low_fuel_threshold",
+          "type": "number",
+          "label": {
+            "en": "Low fuel threshold (%)",
+            "nl": "Laag brandstof drempel (%)"
+          },
+          "value": 15,
+          "min": 1,
+          "max": 50
+        },
+        {
+          "id": "low_range_threshold",
+          "type": "number",
+          "label": {
+            "en": "Low range threshold (km)",
+            "nl": "Lage actieradius drempel (km)"
+          },
+          "value": 50,
+          "min": 10,
+          "max": 200
+        },
+        {
+          "id": "data_stale_threshold",
+          "type": "number",
+          "label": {
+            "en": "Data stale threshold (min)",
+            "nl": "Verouderde gegevens drempel (min)"
+          },
+          "value": 60,
+          "min": 15,
+          "max": 1440
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "label": {
+        "en": "Advanced",
+        "nl": "Geavanceerd"
+      },
+      "children": [
+        {
+          "id": "enable_remote_commands",
+          "type": "checkbox",
+          "label": {
+            "en": "Enable remote commands",
+            "nl": "Externe opdrachten inschakelen"
+          },
+          "value": false
+        },
+        {
+          "id": "enable_debug_logging",
+          "type": "checkbox",
+          "label": {
+            "en": "Enable debug logging",
+            "nl": "Debuglogboek inschakelen"
+          },
+          "value": false
+        }
+      ]
+    }
+  ]
+}
+

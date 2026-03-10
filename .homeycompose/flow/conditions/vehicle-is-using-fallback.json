@@ -1,0 +1,17 @@
+{
+  "title": {
+    "en": "Vehicle !{{is|is not}} using fallback provider",
+    "nl": "Voertuig !{{gebruikt|gebruikt geen}} reserveprovider"
+  },
+  "hint": {
+    "en": "Check whether the vehicle is currently using the fallback data provider",
+    "nl": "Controleer of het voertuig momenteel de reserve gegevensprovider gebruikt"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=vehicle"
+    }
+  ]
+}

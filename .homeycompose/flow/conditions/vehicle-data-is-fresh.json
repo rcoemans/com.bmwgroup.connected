@@ -1,0 +1,32 @@
+{
+  "title": {
+    "en": "Vehicle data !{{is|is not}} fresh",
+    "nl": "Voertuiggegevens !{{zijn|zijn niet}} actueel"
+  },
+  "titleFormatted": {
+    "en": "Vehicle data !{{is|is not}} fresher than [[maxAgeMin]] minutes",
+    "nl": "Voertuiggegevens !{{zijn|zijn niet}} verser dan [[maxAgeMin]] minuten"
+  },
+  "hint": {
+    "en": "Check whether the vehicle data is within the specified age",
+    "nl": "Controleer of de voertuiggegevens binnen de opgegeven ouderdom vallen"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=vehicle"
+    },
+    {
+      "type": "number",
+      "name": "maxAgeMin",
+      "title": {
+        "en": "Maximum age (min)",
+        "nl": "Maximale ouderdom (min)"
+      },
+      "min": 1,
+      "max": 1440,
+      "step": 1
+    }
+  ]
+}

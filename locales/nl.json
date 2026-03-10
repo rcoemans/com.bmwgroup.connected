@@ -1,0 +1,34 @@
+{
+  "errors": {
+    "unlock_not_supported": "Op afstand ontgrendelen wordt niet ondersteund om veiligheidsredenen. Gebruik je voertuigsleutel of de BMW/MINI app.",
+    "remote_commands_disabled": "Externe opdrachten zijn uitgeschakeld. Schakel ze in via de apparaatinstellingen.",
+    "command_failed": "De externe opdracht is mislukt. Probeer het later opnieuw.",
+    "not_authenticated": "Niet geauthenticeerd. Koppel het apparaat opnieuw.",
+    "rate_limited": "Te veel verzoeken. Wacht even voordat je het opnieuw probeert.",
+    "provider_unavailable": "De geselecteerde gegevensbron is momenteel niet beschikbaar."
+  },
+  "warnings": {
+    "data_stale": "Voertuiggegevens zijn mogelijk verouderd",
+    "fallback_active": "Reserve gegevensbron wordt gebruikt"
+  },
+  "pair": {
+    "brand_select": {
+      "title": "Selecteer merk",
+      "subtitle": "Kies je voertuigmerk"
+    },
+    "list_devices": {
+      "title": "Selecteer voertuig",
+      "subtitle": "Kies het voertuig om toe te voegen"
+    }
+  },
+  "settings": {
+    "provider_mode": "Providermodus",
+    "preferred_read_provider": "Voorkeur leesbron",
+    "polling_preset": "Pollfrequentie",
+    "low_fuel_threshold": "Laag brandstof drempel (%)",
+    "low_range_threshold": "Lage actieradius drempel (km)",
+    "data_stale_threshold": "Verouderde gegevens drempel (min)",
+    "enable_remote_commands": "Externe opdrachten inschakelen",
+    "enable_debug_logging": "Debuglogboek inschakelen"
+  }
+}

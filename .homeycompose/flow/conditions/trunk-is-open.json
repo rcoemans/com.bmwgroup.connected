@@ -1,0 +1,17 @@
+{
+  "title": {
+    "en": "Trunk !{{is|is not}} open",
+    "nl": "Kofferbak !{{is|is niet}} open"
+  },
+  "hint": {
+    "en": "Check whether the trunk or tailgate is open",
+    "nl": "Controleer of de kofferbak of achterklep open staat"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=vehicle"
+    }
+  ]
+}

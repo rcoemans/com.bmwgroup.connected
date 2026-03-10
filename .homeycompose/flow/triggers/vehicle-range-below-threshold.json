@@ -1,0 +1,37 @@
+{
+  "title": {
+    "en": "Remaining range dropped below threshold",
+    "nl": "Resterende actieradius onder drempel gezakt"
+  },
+  "hint": {
+    "en": "Triggers when the remaining range drops below the specified value",
+    "nl": "Wordt geactiveerd wanneer de resterende actieradius onder de opgegeven waarde zakt"
+  },
+  "tokens": [
+    {
+      "name": "rangeKm",
+      "type": "number",
+      "title": {
+        "en": "Range (km)",
+        "nl": "Actieradius (km)"
+      },
+      "example": 42
+    },
+    {
+      "name": "threshold",
+      "type": "number",
+      "title": {
+        "en": "Threshold (km)",
+        "nl": "Drempel (km)"
+      },
+      "example": 50
+    }
+  ],
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=vehicle"
+    }
+  ]
+}

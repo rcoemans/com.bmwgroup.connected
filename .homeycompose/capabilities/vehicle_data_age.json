@@ -1,0 +1,23 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Data age",
+    "nl": "Gegevensouderdom"
+  },
+  "units": {
+    "en": "min",
+    "nl": "min"
+  },
+  "insights": true,
+  "desc": {
+    "en": "Minutes since the last successful data update",
+    "nl": "Minuten sinds de laatste succesvolle gegevensupdate"
+  },
+  "chartType": "stepLine",
+  "decimals": 0,
+  "min": 0,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capability-icons/vehicle_data_age.svg"
+}

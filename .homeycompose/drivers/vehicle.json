@@ -1,0 +1,261 @@
+{
+  "name": {
+    "en": "BMW Group Vehicle",
+    "nl": "BMW Group Voertuig"
+  },
+  "class": "other",
+  "capabilities": [
+    "locked",
+    "alarm_contact",
+    "measure_fuel",
+    "measure_battery",
+    "measure_temperature",
+    "vehicle_range",
+    "vehicle_fuel_range",
+    "vehicle_electric_range",
+    "vehicle_odometer",
+    "vehicle_climate_active",
+    "vehicle_window_open",
+    "vehicle_trunk_open",
+    "vehicle_hood_open",
+    "vehicle_available",
+    "vehicle_data_age",
+    "vehicle_last_update",
+    "vehicle_provider",
+    "vehicle_brand"
+  ],
+  "capabilitiesOptions": {
+    "locked": {
+      "title": {
+        "en": "Locked",
+        "nl": "Vergrendeld"
+      }
+    },
+    "alarm_contact": {
+      "title": {
+        "en": "Door/access point open",
+        "nl": "Deur/toegangspunt open"
+      }
+    },
+    "measure_battery": {
+      "title": {
+        "en": "Battery level",
+        "nl": "Batterijniveau"
+      }
+    },
+    "measure_temperature": {
+      "title": {
+        "en": "Temperature",
+        "nl": "Temperatuur"
+      }
+    }
+  },
+  "energy": {},
+  "images": {
+    "small": "/drivers/vehicle/assets/images/small.png",
+    "large": "/drivers/vehicle/assets/images/large.png",
+    "xlarge": "/drivers/vehicle/assets/images/xlarge.png"
+  },
+  "pair": [
+    {
+      "id": "brand_select",
+      "template": "list_devices",
+      "navigation": {
+        "next": "list_devices"
+      },
+      "options": {
+        "title": {
+          "en": "Select brand",
+          "nl": "Selecteer merk"
+        },
+        "subtitle": {
+          "en": "Choose your vehicle brand",
+          "nl": "Kies je voertuigmerk"
+        }
+      }
+    },
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "next": "add_devices"
+      },
+      "options": {
+        "title": {
+          "en": "Select vehicle",
+          "nl": "Selecteer voertuig"
+        },
+        "subtitle": {
+          "en": "Choose the vehicle to add",
+          "nl": "Kies het voertuig om toe te voegen"
+        }
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ],
+  "settings": [
+    {
+      "type": "group",
+      "label": {
+        "en": "Provider",
+        "nl": "Provider"
+      },
+      "children": [
+        {
+          "id": "provider_mode",
+          "type": "dropdown",
+          "label": {
+            "en": "Provider mode",
+            "nl": "Providermodus"
+          },
+          "hint": {
+            "en": "Select how the app retrieves vehicle data",
+            "nl": "Selecteer hoe de app voertuiggegevens ophaalt"
+          },
+          "value": "hybrid",
+          "values": [
+            { "id": "cardata", "label": { "en": "CarData only", "nl": "Alleen CarData" } },
+            { "id": "connecteddrive", "label": { "en": "ConnectedDrive only", "nl": "Alleen ConnectedDrive" } },
+            { "id": "hybrid", "label": { "en": "Hybrid (recommended)", "nl": "Hybride (aanbevolen)" } }
+          ]
+        },
+        {
+          "id": "preferred_read_provider",
+          "type": "dropdown",
+          "label": {
+            "en": "Preferred read provider",
+            "nl": "Voorkeur leesbron"
+          },
+          "hint": {
+            "en": "Preferred source for telemetry data in hybrid mode",
+            "nl": "Voorkeursbron voor telemetriegegevens in hybride modus"
+          },
+          "value": "cardata",
+          "values": [
+            { "id": "cardata", "label": { "en": "CarData", "nl": "CarData" } },
+            { "id": "connecteddrive", "label": { "en": "ConnectedDrive", "nl": "ConnectedDrive" } }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "label": {
+        "en": "Polling",
+        "nl": "Polling"
+      },
+      "children": [
+        {
+          "id": "polling_preset",
+          "type": "dropdown",
+          "label": {
+            "en": "Polling frequency",
+            "nl": "Pollfrequentie"
+          },
+          "hint": {
+            "en": "How often vehicle data is refreshed",
+            "nl": "Hoe vaak voertuiggegevens worden vernieuwd"
+          },
+          "value": "balanced",
+          "values": [
+            { "id": "low", "label": { "en": "Low traffic (15 min)", "nl": "Laag verkeer (15 min)" } },
+            { "id": "balanced", "label": { "en": "Balanced (10 min)", "nl": "Gebalanceerd (10 min)" } },
+            { "id": "responsive", "label": { "en": "Responsive (5 min)", "nl": "Responsief (5 min)" } }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "label": {
+        "en": "Thresholds",
+        "nl": "Drempelwaarden"
+      },
+      "children": [
+        {
+          "id": "low_fuel_threshold",
+          "type": "number",
+          "label": {
+            "en": "Low fuel threshold (%)",
+            "nl": "Laag brandstof drempel (%)"
+          },
+          "hint": {
+            "en": "Fuel percentage below which a low fuel warning is triggered",
+            "nl": "Brandstofpercentage waaronder een waarschuwing wordt geactiveerd"
+          },
+          "value": 15,
+          "min": 1,
+          "max": 50
+        },
+        {
+          "id": "low_range_threshold",
+          "type": "number",
+          "label": {
+            "en": "Low range threshold (km)",
+            "nl": "Lage actieradius drempel (km)"
+          },
+          "hint": {
+            "en": "Range in km below which a low range warning is triggered",
+            "nl": "Actieradius in km waaronder een waarschuwing wordt geactiveerd"
+          },
+          "value": 50,
+          "min": 10,
+          "max": 200
+        },
+        {
+          "id": "data_stale_threshold",
+          "type": "number",
+          "label": {
+            "en": "Data stale threshold (min)",
+            "nl": "Verouderde gegevens drempel (min)"
+          },
+          "hint": {
+            "en": "Minutes after which data is considered stale",
+            "nl": "Minuten waarna gegevens als verouderd worden beschouwd"
+          },
+          "value": 60,
+          "min": 15,
+          "max": 1440
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "label": {
+        "en": "Advanced",
+        "nl": "Geavanceerd"
+      },
+      "children": [
+        {
+          "id": "enable_remote_commands",
+          "type": "checkbox",
+          "label": {
+            "en": "Enable remote commands",
+            "nl": "Externe opdrachten inschakelen"
+          },
+          "hint": {
+            "en": "Allow remote vehicle commands (lock, flash, horn, climate)",
+            "nl": "Sta externe voertuigopdrachten toe (vergrendelen, knipperen, claxon, klimaat)"
+          },
+          "value": false
+        },
+        {
+          "id": "enable_debug_logging",
+          "type": "checkbox",
+          "label": {
+            "en": "Enable debug logging",
+            "nl": "Debuglogboek inschakelen"
+          },
+          "hint": {
+            "en": "Enable detailed logging for troubleshooting",
+            "nl": "Gedetailleerd logboek inschakelen voor probleemoplossing"
+          },
+          "value": false
+        }
+      ]
+    }
+  ]
+}

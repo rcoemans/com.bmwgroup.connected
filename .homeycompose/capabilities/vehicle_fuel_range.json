@@ -1,0 +1,23 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Fuel range",
+    "nl": "Brandstof actieradius"
+  },
+  "units": {
+    "en": "km",
+    "nl": "km"
+  },
+  "insights": true,
+  "desc": {
+    "en": "Remaining range on fuel",
+    "nl": "Resterende actieradius op brandstof"
+  },
+  "chartType": "spline",
+  "decimals": 0,
+  "min": 0,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capability-icons/vehicle_fuel_range.svg"
+}

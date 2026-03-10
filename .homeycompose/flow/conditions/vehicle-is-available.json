@@ -1,0 +1,17 @@
+{
+  "title": {
+    "en": "Vehicle !{{is|is not}} available",
+    "nl": "Voertuig !{{is|is niet}} beschikbaar"
+  },
+  "hint": {
+    "en": "Check whether fresh data is available from at least one provider",
+    "nl": "Controleer of er verse gegevens beschikbaar zijn van minimaal één provider"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=vehicle"
+    }
+  ]
+}

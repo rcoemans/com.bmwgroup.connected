@@ -1,0 +1,17 @@
+{
+  "title": {
+    "en": "Vehicle !{{is|is not}} locked",
+    "nl": "Voertuig !{{is|is niet}} vergrendeld"
+  },
+  "hint": {
+    "en": "Check whether the vehicle is currently locked",
+    "nl": "Controleer of het voertuig momenteel vergrendeld is"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=vehicle"
+    }
+  ]
+}

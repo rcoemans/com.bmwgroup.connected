@@ -1,0 +1,23 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Odometer",
+    "nl": "Kilometerstand"
+  },
+  "units": {
+    "en": "km",
+    "nl": "km"
+  },
+  "insights": true,
+  "desc": {
+    "en": "Total distance driven",
+    "nl": "Totale afstand gereden"
+  },
+  "chartType": "spline",
+  "decimals": 0,
+  "min": 0,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capability-icons/vehicle_odometer.svg"
+}

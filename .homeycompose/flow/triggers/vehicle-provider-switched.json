@@ -1,0 +1,43 @@
+{
+  "title": {
+    "en": "Vehicle switched to fallback provider",
+    "nl": "Voertuig overgeschakeld naar reserveprovider"
+  },
+  "hint": {
+    "en": "Triggers when the app switches from the preferred provider to a fallback",
+    "nl": "Wordt geactiveerd wanneer de app overschakelt van de voorkeursprovider naar een reserve"
+  },
+  "tokens": [
+    {
+      "name": "fromProvider",
+      "type": "string",
+      "title": {
+        "en": "From provider",
+        "nl": "Van provider"
+      },
+      "example": {
+        "en": "CarData",
+        "nl": "CarData"
+      }
+    },
+    {
+      "name": "toProvider",
+      "type": "string",
+      "title": {
+        "en": "To provider",
+        "nl": "Naar provider"
+      },
+      "example": {
+        "en": "ConnectedDrive",
+        "nl": "ConnectedDrive"
+      }
+    }
+  ],
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=vehicle"
+    }
+  ]
+}

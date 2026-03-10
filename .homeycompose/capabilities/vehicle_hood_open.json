@@ -1,0 +1,24 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Hood open",
+    "nl": "Motorkap open"
+  },
+  "desc": {
+    "en": "Whether the hood or bonnet is open",
+    "nl": "Of de motorkap open staat"
+  },
+  "insights": true,
+  "insightsTitleTrue": {
+    "en": "Hood opened",
+    "nl": "Motorkap geopend"
+  },
+  "insightsTitleFalse": {
+    "en": "Hood closed",
+    "nl": "Motorkap gesloten"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capability-icons/vehicle_hood_open.svg"
+}

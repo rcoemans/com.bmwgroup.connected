@@ -1,0 +1,17 @@
+{
+  "title": {
+    "en": "Flash lights",
+    "nl": "Lichten laten knipperen"
+  },
+  "hint": {
+    "en": "Flash the vehicle's lights (requires ConnectedDrive and remote commands enabled)",
+    "nl": "Laat de lichten van het voertuig knipperen (vereist ConnectedDrive en externe opdrachten ingeschakeld)"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=vehicle"
+    }
+  ]
+}

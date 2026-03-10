@@ -1,0 +1,31 @@
+{
+  "title": {
+    "en": "Vehicle became available",
+    "nl": "Voertuig werd beschikbaar"
+  },
+  "hint": {
+    "en": "Triggers when the vehicle starts responding with fresh data again",
+    "nl": "Wordt geactiveerd wanneer het voertuig weer met verse gegevens reageert"
+  },
+  "tokens": [
+    {
+      "name": "provider",
+      "type": "string",
+      "title": {
+        "en": "Provider",
+        "nl": "Provider"
+      },
+      "example": {
+        "en": "CarData",
+        "nl": "CarData"
+      }
+    }
+  ],
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=vehicle"
+    }
+  ]
+}

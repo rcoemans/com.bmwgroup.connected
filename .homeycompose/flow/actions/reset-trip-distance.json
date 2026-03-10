@@ -1,0 +1,17 @@
+{
+  "title": {
+    "en": "Reset trip distance",
+    "nl": "Tripafstand resetten"
+  },
+  "hint": {
+    "en": "Reset the trip distance baseline to the current odometer reading",
+    "nl": "Reset de tripafstand basislijn naar de huidige kilometerstand"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=vehicle"
+    }
+  ]
+}

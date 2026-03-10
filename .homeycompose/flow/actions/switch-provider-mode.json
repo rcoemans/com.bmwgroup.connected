@@ -1,0 +1,34 @@
+{
+  "title": {
+    "en": "Switch provider mode",
+    "nl": "Providermodus wisselen"
+  },
+  "titleFormatted": {
+    "en": "Switch provider mode to [[mode]]",
+    "nl": "Wissel providermodus naar [[mode]]"
+  },
+  "hint": {
+    "en": "Change how the app retrieves vehicle data",
+    "nl": "Wijzig hoe de app voertuiggegevens ophaalt"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=vehicle"
+    },
+    {
+      "type": "dropdown",
+      "name": "mode",
+      "title": {
+        "en": "Mode",
+        "nl": "Modus"
+      },
+      "values": [
+        { "id": "cardata", "label": { "en": "CarData", "nl": "CarData" } },
+        { "id": "connecteddrive", "label": { "en": "ConnectedDrive", "nl": "ConnectedDrive" } },
+        { "id": "hybrid", "label": { "en": "Hybrid", "nl": "Hybride" } }
+      ]
+    }
+  ]
+}

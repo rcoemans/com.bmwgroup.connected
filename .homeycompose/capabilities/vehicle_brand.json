@@ -1,0 +1,15 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Brand",
+    "nl": "Merk"
+  },
+  "desc": {
+    "en": "Vehicle brand (BMW or MINI)",
+    "nl": "Voertuigmerk (BMW of MINI)"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capability-icons/vehicle_brand.svg"
+}

@@ -1,0 +1,17 @@
+{
+  "title": {
+    "en": "A door !{{is|is not}} open",
+    "nl": "Een deur !{{is|is niet}} open"
+  },
+  "hint": {
+    "en": "Check whether any door or access point on the vehicle is open",
+    "nl": "Controleer of er een deur of toegangspunt van het voertuig open staat"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=vehicle"
+    }
+  ]
+}

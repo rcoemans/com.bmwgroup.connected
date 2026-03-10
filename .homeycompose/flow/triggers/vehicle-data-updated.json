@@ -1,0 +1,52 @@
+{
+  "title": {
+    "en": "Vehicle data updated",
+    "nl": "Voertuiggegevens bijgewerkt"
+  },
+  "hint": {
+    "en": "Triggers when new vehicle data is received from any provider",
+    "nl": "Wordt geactiveerd wanneer nieuwe voertuiggegevens worden ontvangen van een provider"
+  },
+  "tokens": [
+    {
+      "name": "provider",
+      "type": "string",
+      "title": {
+        "en": "Provider",
+        "nl": "Provider"
+      },
+      "example": {
+        "en": "CarData",
+        "nl": "CarData"
+      }
+    },
+    {
+      "name": "age",
+      "type": "number",
+      "title": {
+        "en": "Data age (min)",
+        "nl": "Gegevensouderdom (min)"
+      },
+      "example": 2
+    },
+    {
+      "name": "vin",
+      "type": "string",
+      "title": {
+        "en": "VIN",
+        "nl": "VIN"
+      },
+      "example": {
+        "en": "WBA12345678901234",
+        "nl": "WBA12345678901234"
+      }
+    }
+  ],
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=vehicle"
+    }
+  ]
+}

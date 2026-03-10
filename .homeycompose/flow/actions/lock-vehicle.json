@@ -1,0 +1,17 @@
+{
+  "title": {
+    "en": "Lock vehicle",
+    "nl": "Voertuig vergrendelen"
+  },
+  "hint": {
+    "en": "Send a remote lock command to the vehicle (requires ConnectedDrive and remote commands enabled)",
+    "nl": "Stuur een extern vergrendelcommando naar het voertuig (vereist ConnectedDrive en externe opdrachten ingeschakeld)"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=vehicle"
+    }
+  ]
+}

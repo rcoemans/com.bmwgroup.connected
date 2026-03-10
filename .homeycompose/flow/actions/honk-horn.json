@@ -1,0 +1,17 @@
+{
+  "title": {
+    "en": "Honk horn",
+    "nl": "Claxonneren"
+  },
+  "hint": {
+    "en": "Honk the vehicle's horn (requires ConnectedDrive, remote commands enabled, and horn enabled in advanced settings)",
+    "nl": "Claxonneer het voertuig (vereist ConnectedDrive, externe opdrachten ingeschakeld, en claxon ingeschakeld in geavanceerde instellingen)"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=vehicle"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "title": {
+    "en": "Refresh vehicle data",
+    "nl": "Voertuiggegevens vernieuwen"
+  },
+  "hint": {
+    "en": "Force a refresh of the vehicle data from the configured provider",
+    "nl": "Forceer een vernieuwing van de voertuiggegevens van de ingestelde provider"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=vehicle"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Window open",
+    "nl": "Raam open"
+  },
+  "desc": {
+    "en": "Whether any window is open",
+    "nl": "Of er een raam open staat"
+  },
+  "insights": true,
+  "insightsTitleTrue": {
+    "en": "Window opened",
+    "nl": "Raam geopend"
+  },
+  "insightsTitleFalse": {
+    "en": "Window closed",
+    "nl": "Raam gesloten"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capability-icons/vehicle_window_open.svg"
+}

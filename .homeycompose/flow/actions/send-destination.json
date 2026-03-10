@@ -1,0 +1,55 @@
+{
+  "title": {
+    "en": "Send destination to vehicle",
+    "nl": "Bestemming naar voertuig sturen"
+  },
+  "titleFormatted": {
+    "en": "Send destination [[label]] ([[latitude]], [[longitude]]) to vehicle",
+    "nl": "Stuur bestemming [[label]] ([[latitude]], [[longitude]]) naar voertuig"
+  },
+  "hint": {
+    "en": "Send a destination to the vehicle's navigation system (requires ConnectedDrive and remote commands enabled)",
+    "nl": "Stuur een bestemming naar het navigatiesysteem van het voertuig (vereist ConnectedDrive en externe opdrachten ingeschakeld)"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=vehicle"
+    },
+    {
+      "type": "text",
+      "name": "label",
+      "title": {
+        "en": "Destination name",
+        "nl": "Bestemmingsnaam"
+      },
+      "placeholder": {
+        "en": "e.g. Office",
+        "nl": "bijv. Kantoor"
+      }
+    },
+    {
+      "type": "number",
+      "name": "latitude",
+      "title": {
+        "en": "Latitude",
+        "nl": "Breedtegraad"
+      },
+      "min": -90,
+      "max": 90,
+      "step": 0.000001
+    },
+    {
+      "type": "number",
+      "name": "longitude",
+      "title": {
+        "en": "Longitude",
+        "nl": "Lengtegraad"
+      },
+      "min": -180,
+      "max": 180,
+      "step": 0.000001
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "title": {
+    "en": "Remaining range comparison",
+    "nl": "Resterende actieradius vergelijking"
+  },
+  "titleFormatted": {
+    "en": "Remaining range !{{is|is not}} [[operator]] [[value]] km",
+    "nl": "Resterende actieradius !{{is|is niet}} [[operator]] [[value]] km"
+  },
+  "hint": {
+    "en": "Check whether the remaining range matches the specified condition",
+    "nl": "Controleer of de resterende actieradius aan de opgegeven voorwaarde voldoet"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=vehicle"
+    },
+    {
+      "type": "dropdown",
+      "name": "operator",
+      "title": {
+        "en": "Operator",
+        "nl": "Operator"
+      },
+      "values": [
+        { "id": "gt", "label": { "en": "greater than", "nl": "groter dan" } },
+        { "id": "lt", "label": { "en": "less than", "nl": "kleiner dan" } },
+        { "id": "gte", "label": { "en": "greater than or equal to", "nl": "groter dan of gelijk aan" } },
+        { "id": "lte", "label": { "en": "less than or equal to", "nl": "kleiner dan of gelijk aan" } }
+      ]
+    },
+    {
+      "type": "number",
+      "name": "value",
+      "title": {
+        "en": "Value (km)",
+        "nl": "Waarde (km)"
+      },
+      "min": 0,
+      "max": 2000,
+      "step": 1
+    }
+  ]
+}
